@@ -6,15 +6,18 @@ function App() {
   const [query, setQuery] = useState("");
   const [proposal, setProposal] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [historyLoading , setHistoryLoading ] = useState(false) ;
   const [history, setHistory] = useState([])
 
   useEffect(() => {
     const getHistory = async () => {
+      setHistoryLoading(true)
       const res = await fetch("https://technicalassignment.onrender.com/api/events", {
         method: "GET"
       });
       const data = await res.json();
       setHistory([...data.events])
+      setHistoryLoading(false)
     }
     getHistory()
   }, [])
@@ -74,9 +77,10 @@ function App() {
 
       <div className='flex flex-col gap-4' >
         <h1 className='text-2xl font-bold text-center' >Previous Searches </h1>
-        <div className='grid grid-cols-3'>
-          {history.map((h, idx) => (
-            <div className='flex flex-col my-4 gap-4 border  bg-slate-100 max-w-md rounded-lg p-4 shadow-lg ' >
+        {historyLoading && <h1 className='text-2xl font-bold text-start' >Loading History...</h1>}
+           <div className='grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'>
+          {  history.map((h, idx) => (
+            <div className='flex flex-col my-4 gap-4 border  bg-slate-100  rounded-lg p-4 shadow-lg ' >
               <h2 className='font-semibold text-xl text-center' >Search Proposal</h2>
               <div className='flex flex-col gap-2 justify-center'>
                 <p><span className='font-semibold'>Venue Name :  </span>  <span>{h?.venueName}</span>  </p>
@@ -85,8 +89,9 @@ function App() {
                 <p><span className='font-semibold'>Justification  : </span>  <span>{h?.justification}</span>  </p>
               </div>
             </div>
-          ))}
-        </div>
+          ))
+        }
+        </div> 
       </div>
 
     </div>
