@@ -55,9 +55,9 @@ npm run dev
 
 ## Live Demo
 
-Frontend: [Add Vercel Link]
+Frontend: https://technical-assignment-rosy.vercel.app
 
-Backend: [Add Render Link]
+Backend:  https://technicalassignment.onrender.com
 
 ## Author
 
