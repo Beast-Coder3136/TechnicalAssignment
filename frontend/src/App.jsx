@@ -10,7 +10,7 @@ function App() {
 
   useEffect(() => {
     const getHistory = async () => {
-      const res = await fetch("http://localhost:5000/api/events", {
+      const res = await fetch("https://technicalassignment.onrender.com/api/events", {
         method: "GET"
       });
       const data = await res.json();
@@ -22,7 +22,7 @@ function App() {
   const handleSubmit = async () => {
     setLoading(true)
     console.log(query)
-    const res = await fetch("http://localhost:5000/api/events", {
+    const res = await fetch("https://technicalassignment.onrender.com/api/events", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
