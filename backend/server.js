@@ -7,7 +7,7 @@ import { connectDB } from './lib/db.js';
 const app = express()
 app.use(express.json())
 app.use(cors({
-  origin : ["http://localhost:5173"],
+  origin : ["http://localhost:5173","https://technical-assignment-rosy.vercel.app"],
   credentials : true 
 }))
 
