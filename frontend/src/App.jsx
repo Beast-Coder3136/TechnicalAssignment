@@ -63,7 +63,7 @@ function App() {
       </div>
       <div className='flex justify-center'>
         {
-          proposal && <div className='flex flex-col gap-4  border bg-slate-100 min-w-md rounded-lg p-4 shadow-lg' >
+          proposal && <div className='flex flex-col gap-4  border max-w-sm bg-slate-100 min-w-md rounded-lg p-4 shadow-lg' >
             <h2 className='font-semibold text-xl text-center' > Result</h2>
             <div className='flex flex-col gap-2 justify-center'>
               <p><span className='font-semibold'>Venue Name :  </span>  <span>{proposal?.venueName}</span>  </p>
